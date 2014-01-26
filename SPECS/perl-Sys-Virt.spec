@@ -2,7 +2,7 @@
 
 Name:           perl-Sys-Virt
 Version:        1.1.1
-Release:        2%{?dist}%{?extra_release}
+Release:        5%{?dist}%{?extra_release}
 Summary:        Represent and manage a libvirt hypervisor connection
 License:        GPLv2+ or Artistic
 Group:          Development/Libraries
@@ -10,6 +10,7 @@ URL:            http://search.cpan.org/dist/Sys-Virt/
 Source0:        http://www.cpan.org/authors/id/D/DA/DANBERR/Sys-Virt-%{version}.tar.gz
 Patch1: 0001-Fix-error-handling-for-virNodeDeviceGetParent.patch
 Patch2: 0002-Fix-handling-of-flags-in-get_vcpu_info.patch
+Patch3: 0003-Use-strncpy-instead-of-memcpy-for-migrate-parameters.patch
 BuildRoot:      %{_tmppath}/%{name}-%{version}-%{release}-root-%(%{__id_u} -n)
 BuildRequires:  perl(ExtUtils::MakeMaker)
 BuildRequires:  perl(Test::Pod)
@@ -29,6 +30,7 @@ virtualization containers to be managed with a consistent API.
 %setup -q -n Sys-Virt-%{version}
 %patch1 -p1
 %patch2 -p1
+%patch3 -p1
 
 sed -i -e '/Sys-Virt\.spec/d' Makefile.PL
 sed -i -e '/\.spec\.PL$/d' MANIFEST
@@ -63,6 +65,15 @@ rm -rf $RPM_BUILD_ROOT
 %{_mandir}/man3/*
 
 %changelog
+* Fri Jan 24 2014 Daniel Mach <dmach@redhat.com> - 1.1.1-5
+- Mass rebuild 2014-01-24
+
+* Fri Dec 27 2013 Daniel Mach <dmach@redhat.com> - 1.1.1-4
+- Mass rebuild 2013-12-27
+
+* Wed Dec 18 2013 Daniel P. Berrange <berrange@redhat.com> - 1.1.1-3
+- Fix out of bounds read in migrate param handling (rhbz #1043736)
+
 * Thu Aug  8 2013 Daniel P. Berrange <berrange@redhat.com> - 1.1.1-2
 - Fix incorrect handling of flags in $dom->get_vcpu_info() (rhbz #994139)
 - Fix error handling in $dev->get_parent() (rhbz #994141)
