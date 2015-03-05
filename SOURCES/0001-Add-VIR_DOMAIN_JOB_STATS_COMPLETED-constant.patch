@@ -1,0 +1,56 @@
+From ef80bc61e8d9131c957503dd1607324283fd9a38 Mon Sep 17 00:00:00 2001
+From: "Daniel P. Berrange" <berrange@redhat.com>
+Date: Thu, 11 Sep 2014 11:35:48 +0100
+Subject: [PATCH] Add VIR_DOMAIN_JOB_STATS_COMPLETED constant
+
+Signed-off-by: Daniel P. Berrange <berrange@redhat.com>
+(cherry picked from commit 947f0706ddd83f503943f058e34e5244c7435244)
+---
+ Virt.xs                |  2 ++
+ lib/Sys/Virt/Domain.pm | 13 ++++++++++++-
+ 2 files changed, 14 insertions(+), 1 deletion(-)
+
+diff --git a/Virt.xs b/Virt.xs
+index ba74519..55d8946 100644
+--- a/Virt.xs
++++ b/Virt.xs
+@@ -7231,6 +7231,8 @@ BOOT:
+       REGISTER_CONSTANT(VIR_DOMAIN_JOB_FAILED, JOB_FAILED);
+       REGISTER_CONSTANT(VIR_DOMAIN_JOB_CANCELLED, JOB_CANCELLED);
+ 
++      REGISTER_CONSTANT(VIR_DOMAIN_JOB_STATS_COMPLETED, JOB_STATS_COMPLETED);
++
+       REGISTER_CONSTANT_STR(VIR_DOMAIN_JOB_COMPRESSION_BYTES, JOB_COMPRESSION_BYTES);
+       REGISTER_CONSTANT_STR(VIR_DOMAIN_JOB_COMPRESSION_CACHE, JOB_COMPRESSION_CACHE);
+       REGISTER_CONSTANT_STR(VIR_DOMAIN_JOB_COMPRESSION_CACHE_MISSES, JOB_COMPRESSION_CACHE_MISSES);
+diff --git a/lib/Sys/Virt/Domain.pm b/lib/Sys/Virt/Domain.pm
+index 2264a1c..db9e548 100644
+--- a/lib/Sys/Virt/Domain.pm
++++ b/lib/Sys/Virt/Domain.pm
+@@ -1281,7 +1281,7 @@ The expected amount of file remaining to be processed by the job, in bytes.
+ 
+ =back
+ 
+-=item my ($type, $stats) = $dom->get_job_stats()
++=item my ($type, $stats) = $dom->get_job_stats($flags=0)
+ 
+ Returns an array summarising the execution state of the
+ background job. The C<$type> value is one of the JOB TYPE
+@@ -1296,6 +1296,17 @@ following constants.
+ The type of job, one of the JOB TYPE constants listed later in
+ this document.
+ 
++The C<$flags> parameter defaults to zero and can take one of
++the following constants.
++
++=over 4
++
++=item Sys::Virt::Domain::JOB_STATS_COMPLETED
++
++Return the stats of the most recently completed job.
++
++=back
++
+ =item Sys::Virt::Domain::JOB_TIME_ELAPSED
+ 
+ The elapsed time in milliseconds

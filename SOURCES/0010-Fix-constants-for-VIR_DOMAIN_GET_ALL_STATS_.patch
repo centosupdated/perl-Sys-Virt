@@ -1,0 +1,66 @@
+From d4f73be73a230c29520870ca2ff6db03a9854d47 Mon Sep 17 00:00:00 2001
+From: Zhe Peng <zpeng@redhat.com>
+Date: Thu, 4 Dec 2014 11:18:03 +0000
+Subject: [PATCH] Fix constants for VIR_DOMAIN_GET_ALL_STATS_*
+
+The docs for the VIR_DOMAIN_GET_ALL_STATS_* constants mistakenly
+referred to Sys::Virt instead of Sys::Virt::Domain
+
+(cherry picked from commit e01c35dd94de5a8337abf0490057ae53239869ce)
+---
+ lib/Sys/Virt/Domain.pm | 18 +++++++++---------
+ 1 file changed, 9 insertions(+), 9 deletions(-)
+
+diff --git a/lib/Sys/Virt/Domain.pm b/lib/Sys/Virt/Domain.pm
+index 60d2232..3bf98f5 100644
+--- a/lib/Sys/Virt/Domain.pm
++++ b/lib/Sys/Virt/Domain.pm
+@@ -3260,39 +3260,39 @@ bulk domain stats from C<Sys::Virt::get_all_domain_stats>.
+ 
+ =over 4
+ 
+-=item Sys::Virt::GET_ALL_STATS_ACTIVE
++=item Sys::Virt::Domain::GET_ALL_STATS_ACTIVE
+ 
+ Include stats for active domains
+ 
+-=item Sys::Virt::GET_ALL_STATS_INACTIVE
++=item Sys::Virt::Domain::GET_ALL_STATS_INACTIVE
+ 
+ Include stats for inactive domains
+ 
+-=item Sys::Virt::GET_ALL_STATS_OTHER
++=item Sys::Virt::Domain::GET_ALL_STATS_OTHER
+ 
+ Include stats for other domains
+ 
+-=item Sys::Virt::GET_ALL_STATS_PAUSED
++=item Sys::Virt::Domain::GET_ALL_STATS_PAUSED
+ 
+ Include stats for paused domains
+ 
+-=item Sys::Virt::GET_ALL_STATS_PERSISTENT
++=item Sys::Virt::Domain::GET_ALL_STATS_PERSISTENT
+ 
+ Include stats for persistent domains
+ 
+-=item Sys::Virt::GET_ALL_STATS_RUNNING
++=item Sys::Virt::Domain::GET_ALL_STATS_RUNNING
+ 
+ Include stats for running domains
+ 
+-=item Sys::Virt::GET_ALL_STATS_SHUTOFF
++=item Sys::Virt::Domain::GET_ALL_STATS_SHUTOFF
+ 
+ Include stats for shutoff domains
+ 
+-=item Sys::Virt::GET_ALL_STATS_TRANSIENT
++=item Sys::Virt::Domain::GET_ALL_STATS_TRANSIENT
+ 
+ Include stats for transient domains
+ 
+-=item Sys::Virt::GET_ALL_STATS_ENFORCE_STATS
++=item Sys::Virt::Domain::GET_ALL_STATS_ENFORCE_STATS
+ 
+ Require that all requested stats fields are returned
+ 

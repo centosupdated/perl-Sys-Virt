@@ -1,0 +1,39 @@
+From 01be795989b56597042072396eaaa38df32c948a Mon Sep 17 00:00:00 2001
+From: "Daniel P. Berrange" <berrange@redhat.com>
+Date: Fri, 12 Sep 2014 14:21:19 +0100
+Subject: [PATCH] Add VIR_DOMAIN_UNDEFINE_NVRAM constant
+
+(cherry picked from commit 934b35f2060d25a51aa20298b3f0266d235321b5)
+---
+ Virt.xs                | 1 +
+ lib/Sys/Virt/Domain.pm | 5 +++++
+ 2 files changed, 6 insertions(+)
+
+diff --git a/Virt.xs b/Virt.xs
+index 55d8946..ed7c75b 100644
+--- a/Virt.xs
++++ b/Virt.xs
+@@ -7014,6 +7014,7 @@ BOOT:
+ 
+       REGISTER_CONSTANT(VIR_DOMAIN_UNDEFINE_MANAGED_SAVE, UNDEFINE_MANAGED_SAVE);
+       REGISTER_CONSTANT(VIR_DOMAIN_UNDEFINE_SNAPSHOTS_METADATA, UNDEFINE_SNAPSHOTS_METADATA);
++      REGISTER_CONSTANT(VIR_DOMAIN_UNDEFINE_NVRAM, UNDEFINE_NVRAM);
+ 
+       REGISTER_CONSTANT(VIR_DOMAIN_START_PAUSED, START_PAUSED);
+       REGISTER_CONSTANT(VIR_DOMAIN_START_AUTODESTROY, START_AUTODESTROY);
+diff --git a/lib/Sys/Virt/Domain.pm b/lib/Sys/Virt/Domain.pm
+index db9e548..dd7d19d 100644
+--- a/lib/Sys/Virt/Domain.pm
++++ b/lib/Sys/Virt/Domain.pm
+@@ -2004,6 +2004,11 @@ domain
+ Also remove any snapshot metadata when undefining the virtual
+ domain.
+ 
++=item Sys::Virt::Domain::UNDEFINE_NVRAM
++
++Also remove any NVRAM state file when undefining the virtual
++domain.
++
+ =back
+ 
+ =head2 JOB TYPES
