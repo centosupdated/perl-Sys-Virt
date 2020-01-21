@@ -2,7 +2,7 @@
 
 Name:           perl-Sys-Virt
 Version:        4.5.0
-Release:        4%{?dist}
+Release:        5%{?dist}
 Summary:        Represent and manage a libvirt hypervisor connection
 License:        GPLv2+ or Artistic
 URL:            https://metacpan.org/release/Sys-Virt
@@ -73,6 +73,11 @@ virtualization containers to be managed with a consistent API.
 %{_mandir}/man3/*
 
 %changelog
+* Fri Jun 28 2019 Danilo de Paula <ddepaula@redhat.com> - 4.5.0-5
+- Rebuild all virt packages to fix RHEL's upgrade path
+- Resolves: rhbz#1695587
+  (Ensure modular RPM upgrade path)
+
 * Wed Aug 29 2018 Daniel P. Berrangé <berrange@redhat.com> - 4.5.0-4
 - Fix typed parameter memory handling (rhbz #1602346)
 - Fix missing NWFilterBinding module (rhbz #1615841)
